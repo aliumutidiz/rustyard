@@ -2049,3 +2049,18 @@ commands = ["pkill"]
 id = "gobgp"
 name = "GoBGP"
 commands = ["gobgpd", "gobgp"]
+
+[[incumbent]]
+id = "wallpaper-engine"
+name = "Wallpaper Engine"
+maker = "Kristjan Skutta"
+aliases = ["WE"]
+apps = ["Wallpaper Engine"]
+os = ["windows"]
+
+[[incumbent]]
+id = "lively-wallpaper"
+name = "Lively Wallpaper"
+aliases = ["Lively"]
+apps = ["Lively Wallpaper"]
+os = ["windows"]

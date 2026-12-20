@@ -1,0 +1,16 @@
+name = "frame-rust"
+repository = "https://github.com/aliumutidiz/frame-rust"
+category = "system"
+icon = "https://raw.githubusercontent.com/aliumutidiz/frame-rust/HEAD/crates/ui/assets/logo.png"
+alternatives_to = [
+  { name = "wallpaper-engine", relation = "partial", notes = "Plays Wallpaper Engine 2D/3D scenes, video, web, application, and Live2D wallpapers on Windows 10/11 with lower memory and iGPU usage. Missing: the scene editor, built-in Steam Workshop downloader, and some complex 3D or custom-shader scenes may render differently. Keep Wallpaper Engine if you create scenes or need full Workshop parity.", compared_on = "windows", checked = "2026-12-20" },
+  { name = "lively-wallpaper", relation = "partial", notes = "Plays video, web, application, Live2D, and Wallpaper Engine scene wallpapers on Windows 10/11. Missing: Lively's screensaver mode, plugin ecosystem, and built-in streaming URL picker. Keep Lively Wallpaper if you rely on screensaver mode or its built-in gallery.", compared_on = "windows", checked = "2026-12-20" },
+]
+binaries = ["frame-rust"]
+gui = true
+keywords = ["wallpaper", "live-wallpaper", "desktop", "wallpaper-engine", "live2d", "wgpu", "mpv"]
+
+[install.windows]
+type = "zip"
+asset_pattern = "frame-rust-*-win64-portable.zip"
+arches = ["x86_64"]
