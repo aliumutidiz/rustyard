@@ -2054,7 +2054,6 @@ commands = ["gobgpd", "gobgp"]
 id = "wallpaper-engine"
 name = "Wallpaper Engine"
 maker = "Kristjan Skutta"
-aliases = ["WE"]
 apps = ["Wallpaper Engine"]
 os = ["windows"]
 
