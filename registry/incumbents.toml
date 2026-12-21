@@ -2114,6 +2114,7 @@ maker = "Mojang"
 aliases = ["Minecraft Launcher", "Minecraft: Java Edition"]
 apps = ["Minecraft", "Minecraft Launcher"]
 
+
 [[incumbent]]
 id = "prism-launcher"
 name = "Prism Launcher"
@@ -2133,4 +2134,13 @@ id = "lively-wallpaper"
 name = "Lively Wallpaper"
 aliases = ["Lively"]
 apps = ["Lively Wallpaper"]
+os = ["windows"]
+
+[[incumbent]]
+id = "everything"
+name = "Everything"
+maker = "voidtools"
+aliases = ["voidtools everything"]
+commands = ["es", "everything"]
+apps = ["Everything"]
 os = ["windows"]
