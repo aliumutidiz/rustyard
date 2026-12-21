@@ -9,19 +9,25 @@ on:
     branches: [main]
     paths-ignore:
       - registry/apps/**
+      - registry/claims/**
+      - registry/features.toml
       - registry/incumbents.toml
       - site/**
       - "**.md"
       - .github/workflows/release.yml
       - .github/workflows/semantic-release.yml
+      - .github/workflows/windows.yml
   pull_request:
     paths-ignore:
       - registry/apps/**
+      - registry/claims/**
+      - registry/features.toml
       - registry/incumbents.toml
       - site/**
       - "**.md"
       - .github/workflows/release.yml
       - .github/workflows/semantic-release.yml
+      - .github/workflows/windows.yml
 
 permissions:
   contents: read

@@ -11,9 +11,13 @@ name: New app check
 #   within daily limits.
 # - sandbox: its Linux programs run with --help, --version and no
 #   arguments, with no network and fake credentials, under strace.
-# - verdict: one comment with every check. When every check passes and the
-#   pull request only adds apps, and to registry/incumbents.toml only the
-#   programs they replace, it merges once CI passes.
+# - verdict: one comment with every check. When every check passes, or only
+#   Provenance, Publisher or Build match could not confirm where the app
+#   comes from, the sandbox had nothing to run, or Dependencies only noted
+#   crates with a serious advisory, and
+#   the pull request only adds apps, and to registry/incumbents.toml only the
+#   programs they replace, it merges once CI passes. Such an app is listed
+#   without the Verified build badge, which the Registry workflow sets.
 #
 # pull_request_target gives pull requests from forks the keys, so every job
 # runs only the base branch's code and treats what the pull request submits
@@ -24,9 +28,12 @@ name: New app check
 # `recheck` label to a pull request that changes their manifests. On a pull
 # request that only adds apps, the label runs the check once more and the
 # verdict takes it off, so it can be added again.
+#
+# Closing or merging the pull request cancels a check that is running, and a
+# verdict for a pull request that is no longer open posts nothing.
 on:
   pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review, labeled]
+    types: [opened, synchronize, reopened, ready_for_review, labeled, closed]
     paths: ["registry/apps/**"]
 
 permissions: {}
@@ -38,7 +45,9 @@ concurrency:
 
 jobs:
   review:
-    if: github.event.action != 'labeled' || github.event.label.name == 'recheck'
+    if: >-
+      github.event.action != 'closed' &&
+      (github.event.action != 'labeled' || github.event.label.name == 'recheck')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -268,6 +277,11 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           AUTO: ${{ needs.review.outputs.only_new == 'true' && !github.event.pull_request.draft }}
         run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .state)" != open ]; then
+            echo "::notice::#$PR is no longer open: no verdict posted."
+            echo "outcome=none" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           mkdir -p parts
           chmod +x review/rustyard-registry
           flag=()
